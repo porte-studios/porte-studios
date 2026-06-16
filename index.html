@@ -67,7 +67,6 @@
     </div>
   </div>
   <script>
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzzK0qoUZvf0kuF08EmmHBV0Ec8f3mSUYEkiWb-eZeDT9nfYR9S0yNaLSxrRrYPuuKw/exec';
     async function handleSubmit() {
       const email = document.getElementById('emailInput').value.trim();
       const phone = document.getElementById('phoneInput').value.trim();
@@ -84,11 +83,20 @@
       btn.disabled = true;
       btn.textContent = 'SENDING...';
       try {
-        await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, phone }) });
-        successMsg.style.display = 'block';
-        document.getElementById('emailInput').value = '';
-        document.getElementById('phoneInput').value = '';
-        btn.textContent = 'SIGNED UP';
+        const res = await fetch('https://formsubmit.co/ajax/studiosimple09@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ email: email, phone: phone })
+        });
+        const data = await res.json();
+        if (data.success) {
+          successMsg.style.display = 'block';
+          document.getElementById('emailInput').value = '';
+          document.getElementById('phoneInput').value = '';
+          btn.textContent = 'SIGNED UP';
+        } else {
+          throw new Error('failed');
+        }
       } catch (err) {
         errorMsg.style.display = 'block';
         btn.disabled = false;
